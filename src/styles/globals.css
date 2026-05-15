@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: #1e1e1e;
+  color: #cccccc;
+}
+
+body.light {
+  background-color: #ffffff;
+  color: #333333;
+}
+
+@layer base {
+  * {
+    @apply border-dark-border;
+  }
+
+  body.light * {
+    @apply border-light-border;
+  }
+}
+
+@layer components {
+  .editor-container {
+    @apply h-full w-full overflow-hidden;
+  }
+
+  .preview-container {
+    @apply h-full w-full overflow-auto p-4;
+  }
+
+  .toolbar-button {
+    @apply px-2 py-1 rounded text-sm hover:bg-dark-surface transition-colors;
+  }
+
+  body.light .toolbar-button {
+    @apply hover:bg-light-surface;
+  }
+}
+
+@layer utilities {
+  .prose h1 {
+    @apply text-2xl font-bold mb-4 mt-6 text-dark-text;
+  }
+
+  .prose h2 {
+    @apply text-xl font-bold mb-3 mt-5 text-dark-text;
+  }
+
+  .prose h3 {
+    @apply text-lg font-bold mb-2 mt-4 text-dark-text;
+  }
+
+  .prose h4 {
+    @apply text-base font-bold mb-2 mt-3 text-dark-text;
+  }
+
+  .prose h5 {
+    @apply text-sm font-bold mb-1 mt-2 text-dark-text;
+  }
+
+  .prose h6 {
+    @apply text-xs font-bold mb-1 mt-2 text-dark-muted;
+  }
+
+  .prose p {
+    @apply mb-4 leading-relaxed;
+  }
+
+  .prose ul {
+    @apply list-disc list-inside mb-4 space-y-1;
+  }
+
+  .prose ol {
+    @apply list-decimal list-inside mb-4 space-y-1;
+  }
+
+  .prose li {
+    @apply text-dark-text;
+  }
+
+  .prose li ul,
+  .prose li ol {
+    @apply ml-4 mt-1;
+  }
+
+  .prose a {
+    @apply text-dark-accent hover:underline;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-dark-accent pl-4 py-2 my-4 bg-dark-surface italic;
+  }
+
+  .prose hr {
+    @apply border-dark-border my-6;
+  }
+
+  .prose strong {
+    @apply font-bold text-dark-text;
+  }
+
+  .prose em {
+    @apply italic;
+  }
+
+  .prose del {
+    @apply line-through text-dark-muted;
+  }
+
+  body.light .prose h1,
+  body.light .prose h2,
+  body.light .prose h3,
+  body.light .prose h4,
+  body.light .prose h5,
+  body.light .prose h6 {
+    @apply text-light-text;
+  }
+
+  body.light .prose li {
+    @apply text-light-text;
+  }
+
+  body.light .prose a {
+    @apply text-light-accent;
+  }
+
+  body.light .prose blockquote {
+    @apply border-light-accent bg-light-surface;
+  }
+
+  body.light .prose hr {
+    @apply border-light-border;
+  }
+
+  body.light .prose strong {
+    @apply text-light-text;
+  }
+
+  body.light .prose del {
+    @apply text-light-muted;
+  }
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #f8f8f2;
+  background: none;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+  font-family: JetBrains Mono, Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+  tab-size: 4;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1em;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background: #282a36;
+}
+
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em;
+  border-radius: 0.3em;
+  white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6272a4;
+}
+
+.token.punctuation {
+  color: #f8f8f2;
+}
+
+.token.namespace {
+  opacity: 0.7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #ff79c6;
+}
+
+.token.boolean,
+.token.number {
+  color: #bd93f9;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #50fa7b;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #ff79c6;
+}
+
+.token.function,
+.token.class-name {
+  color: #8be9fd;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #f1fa8c;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+.katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.prose .katex-display {
+  display: block;
+  text-align: center;
+}
+
+.prose .katex-inline {
+  display: inline;
+}
