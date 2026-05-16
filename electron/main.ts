@@ -1,12 +1,10 @@
-import { app, BrowserWindow, ipcMain, dialog, Menu, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, shell } from 'electron';
 import * as path from 'path';
 import * as fs from 'fs';
 import { FileService } from './services/fileService.js';
-import { MenuService } from './services/menuService.js';
 
 let mainWindow: BrowserWindow | null = null;
 let fileService: FileService;
-let menuService: MenuService;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
@@ -27,7 +25,6 @@ function createWindow(): void {
   });
 
   fileService = new FileService(mainWindow);
-  menuService = new MenuService(mainWindow);
 
   mainWindow.once('ready-to-show', () => {
     mainWindow?.show();

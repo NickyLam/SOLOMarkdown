@@ -1,7 +1,11 @@
 import { useEditorStore } from '../../stores/editorStore'
 
 export function Sidebar() {
-  const { outlineData } = useEditorStore()
+  const { outlineData, goToLine } = useEditorStore()
+
+  const handleItemClick = (line: number) => {
+    goToLine(line)
+  }
 
   return (
     <aside className="w-48 bg-dark-surface border-r border-dark-border overflow-auto">
@@ -13,9 +17,10 @@ export function Sidebar() {
           outlineData.map((item, index) => (
             <button
               key={index}
-              className="w-full text-left py-1 px-2 text-sm text-dark-text hover:bg-dark-border rounded truncate"
+              onClick={() => handleItemClick(item.line)}
+              className="w-full text-left py-1 px-2 text-sm text-dark-text hover:bg-dark-border hover:text-white rounded truncate transition-colors"
               style={{ paddingLeft: `${(item.level - 1) * 8 + 8}px` }}
-              title={item.text}
+              title={`${item.text} (Line ${item.line})`}
             >
               {item.text}
             </button>

@@ -1,5 +1,7 @@
 import { useEditorStore } from '../../stores/editorStore'
 import type { FormatType } from '../../types/editor'
+import { ShortcutHelp } from './ShortcutHelp'
+import { SearchReplace } from './SearchReplace'
 
 interface FormatAction {
   label: string
@@ -24,7 +26,7 @@ export function EditorToolbar() {
   const { formatText, toggleSidebar, sidebarVisible } = useEditorStore()
 
   return (
-    <div className="h-10 flex items-center gap-1 px-2 bg-dark-surface border-b border-dark-border">
+    <div className="h-10 flex items-center gap-1 px-2 bg-dark-surface border-b border-dark-border relative">
       <button
         onClick={toggleSidebar}
         className="toolbar-button"
@@ -45,6 +47,9 @@ export function EditorToolbar() {
           </button>
         ))}
       </div>
+      <div className="flex-1" />
+      <SearchReplace />
+      <ShortcutHelp />
     </div>
   )
 }

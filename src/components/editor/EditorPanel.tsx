@@ -2,7 +2,8 @@ import Editor from '@monaco-editor/react'
 import { useEditorStore } from '../../stores/editorStore'
 import { useThemeStore } from '../../stores/themeStore'
 import { useFileStore } from '../../stores/fileStore'
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
+import * as monaco from 'monaco-editor'
 import type { editor } from 'monaco-editor'
 
 export function EditorPanel() {
@@ -14,19 +15,34 @@ export function EditorPanel() {
     const lines = text.split('\n')
     const outline: { level: number; text: string; line: number }[] = []
 
-    lines.forEach((line, index) => {
+    const maxLines = Math.min(lines.length, 10000)
+    for (let i = 0; i < maxLines; i++) {
+      const line = lines[i]
+      if (!line) continue
       const match = line.match(/^(#{1,6})\s+(.+)$/)
-      if (match) {
+      if (match && match[1] && match[2]) {
         outline.push({
           level: match[1].length,
           text: match[2],
-          line: index + 1,
+          line: i + 1,
         })
       }
-    })
+    }
 
     setOutlineData(outline)
   }, [setOutlineData])
+
+  const debouncedExtractOutline = useMemo(() => {
+    let timeoutId: NodeJS.Timeout | null = null
+    return (text: string) => {
+      if (timeoutId) {
+        clearTimeout(timeoutId)
+      }
+      timeoutId = setTimeout(() => {
+        extractOutline(text)
+      }, 300)
+    }
+  }, [extractOutline])
 
   const handleEditorMount = useCallback((editor: editor.IStandaloneCodeEditor) => {
     setEditorRef(editor)
@@ -41,7 +57,7 @@ export function EditorPanel() {
     editor.onDidChangeModelContent(() => {
       const value = editor.getValue()
       setContent(value)
-      extractOutline(value)
+      debouncedExtractOutline(value)
       setDirty(true)
     })
 
@@ -72,7 +88,7 @@ export function EditorPanel() {
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyB, () => {
       useEditorStore.getState().toggleSidebar()
     })
-  }, [setContent, setCursorPosition, setEditorRef, extractOutline, formatText, setDirty])
+  }, [setContent, setCursorPosition, setEditorRef, debouncedExtractOutline, formatText, setDirty])
 
   return (
     <div className="h-full w-full">
@@ -94,6 +110,19 @@ export function EditorPanel() {
           tabSize: 2,
           renderWhitespace: 'selection',
           padding: { top: 8 },
+          largeFileOptimizations: true,
+          foldingStrategy: 'auto',
+          foldingMaximumRegions: 5000,
+          maxTokenizationLineLength: 10000,
+          renderLineHighlight: 'all',
+          scrollbar: {
+            verticalScrollbarSize: 10,
+            horizontalScrollbarSize: 10,
+            useShadows: false,
+          },
+          overviewRulerLanes: 0,
+          hideCursorInOverviewRuler: true,
+          overviewRulerBorder: false,
         }}
       />
     </div>

@@ -20,6 +20,7 @@ interface EditorState {
   setOutlineData: (data: OutlineItem[]) => void
   setEditorRef: (ref: editor.IStandaloneCodeEditor) => void
   formatText: (format: FormatType) => void
+  goToLine: (line: number) => void
 }
 
 const formatTemplates: Record<FormatType, { prefix: string; suffix: string; placeholder?: string }> = {
@@ -66,6 +67,14 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       },
     ])
 
+    editor.focus()
+  },
+  goToLine: (line) => {
+    const editor = get().editorRef
+    if (!editor) return
+
+    editor.revealLineInCenter(line)
+    editor.setPosition({ lineNumber: line, column: 1 })
     editor.focus()
   },
 }))

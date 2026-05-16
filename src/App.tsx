@@ -7,15 +7,16 @@ import { EditorToolbar } from './components/editor/EditorToolbar'
 import { StatusBar } from './components/layout/StatusBar'
 import { Sidebar } from './components/layout/Sidebar'
 import { useEffect } from 'react'
+import type { FileAPI } from '../electron/preload'
 
 function App() {
   const { theme } = useThemeStore()
   const { sidebarVisible } = useEditorStore()
-  const { setFile, setDirty, clearFile, filePath, content, fileName } = useFileStore()
+  const { setFile, setDirty, clearFile, filePath, content, fileName, setContent: setFileContent } = useFileStore()
   const { setContent } = useEditorStore()
 
   useEffect(() => {
-    const electronFile = (window as unknown as { electronFile: typeof import('../electron/preload').FileAPI }).electronFile
+    const electronFile = (window as unknown as { electronFile: FileAPI }).electronFile
 
     if (!electronFile) {
       return
@@ -33,6 +34,7 @@ function App() {
       const result = await electronFile.open()
       if (result.success && result.content !== undefined) {
         setContent(result.content)
+        setFileContent(result.content)
         setFile(result.filePath!, result.fileName!)
         electronFile.setTitle(result.fileName!)
         electronFile.setDirty(false)
@@ -96,10 +98,10 @@ function App() {
       electronFile.removeAllListeners('file:opened')
       electronFile.removeAllListeners('file:saved')
     }
-  }, [filePath, content, fileName, setContent, setFile, setDirty, clearFile])
+  }, [filePath, content, fileName, setContent, setFile, setDirty, clearFile, setFileContent])
 
   useEffect(() => {
-    const electronFile = (window as unknown as { electronFile: typeof import('../electron/preload').FileAPI }).electronFile
+    const electronFile = (window as unknown as { electronFile: FileAPI }).electronFile
 
     if (!electronFile) {
       return
@@ -123,6 +125,7 @@ function App() {
           const result = await electronFile.readDropped(filePath)
           if (result.success && result.content !== undefined) {
             setContent(result.content)
+            setFileContent(result.content)
             setFile(result.filePath!, result.fileName!)
             electronFile.setTitle(result.fileName!)
             electronFile.setDirty(false)
@@ -138,17 +141,19 @@ function App() {
       document.removeEventListener('dragover', handleDragOver)
       document.removeEventListener('drop', handleDrop)
     }
-  }, [setContent, setFile])
+  }, [setContent, setFile, setFileContent])
+
+  const isDirty = useFileStore((state) => state.isDirty)
 
   useEffect(() => {
-    const electronFile = (window as unknown as { electronFile: typeof import('../electron/preload').FileAPI }).electronFile
+    const electronFile = (window as unknown as { electronFile: FileAPI }).electronFile
 
     if (!electronFile) {
       return
     }
 
-    electronFile.setDirty(useFileStore.getState().isDirty)
-  }, [useFileStore.getState().isDirty])
+    electronFile.setDirty(isDirty)
+  }, [isDirty])
 
   return (
     <div className={`h-screen w-screen flex flex-col ${theme === 'light' ? 'light' : ''}`}>
